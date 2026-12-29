@@ -269,13 +269,14 @@ def main():
     dt = time.time() - t0
     entry = h[pid]
     status = entry.get("status", {})
-    print(f"\n=== done in {dt/60:.1f} min ({dt:.0f}s) -> {dt/args.steps:.1f}s/step incl load+decode ===")
+    print(f"\n=== {'done' if status.get('completed') else 'FAILED'} in {dt/60:.1f} min ({dt:.0f}s) -> {dt/args.steps:.1f}s/step incl load+decode ===")
     print("status:", status.get("status_str"), "completed:", status.get("completed"))
     for nid, out in (entry.get("outputs") or {}).items():
         print(nid, json.dumps(out)[:400])
     if not status.get("completed"):
         for m in status.get("messages", [])[-6:]:
             print("MSG", json.dumps(m)[:600])
+        sys.exit(1)
 
 
 if __name__ == "__main__":
