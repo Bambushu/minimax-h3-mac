@@ -101,7 +101,7 @@ Use `<Picture 1>`, `<Picture 2>`, `<Video 1>` and `<Audio 1>` in the shared prom
 
 **Chaining:** enable **Save THIS clip** before rendering clip 1. For the next clip, also enable **Continue FROM clip**, Motion Context and Trim. Set the load/save clip indices, use a distinct chain folder, keep resolution unchanged and bypass image inputs. Continuation trims 22 context frames. Save the sampler latent, not the resized export.
 
-**ClipProj:** select the smaller encoder and projection, enable its loader, connect CLIP to the prompt node and bypass the GGUF text encoder. Download instructions: [ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj) and [H3 projection matrices](https://huggingface.co/NicoLab28/ClipProj-MiniMax-H3). It approximates the larger encoder; compare prompt adherence and spoken names.
+**ClipProj:** select the smaller encoder and projection, enable its loader, leave its type on `auto`, connect CLIP to the prompt node and bypass the GGUF text encoder. Download instructions: [ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj) and [H3 projection matrices](https://huggingface.co/NicoLab28/ClipProj-MiniMax-H3). It approximates the larger encoder; compare prompt adherence and spoken names.
 
 **Base models:** the canvas notes explain switching to GGUF without Parasyte or the optional int8 checkpoint. Use their **20-step Euler/Simple, shift 6/3** recipe. Do not apply Parasyte to the int8 path. The old lightx2v recipe is retired.
 
